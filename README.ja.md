@@ -59,7 +59,7 @@
 
 ### 前提条件
 *   Node.js (v18以上)
-*   有効な [Google Gemini API Key](https://aistudiocdn.google.com/)
+*   有効な [Google Gemini API Key](https://ai.google.dev/gemini-api/docs/pricing?hl=ja)
 
 ### インストールと実行
 

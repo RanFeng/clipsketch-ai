@@ -59,7 +59,7 @@
 
 ### 필수 조건
 *   Node.js (v18 이상)
-*   유효한 [Google Gemini API Key](https://aistudiocdn.google.com/)
+*   유효한 [Google Gemini API Key](https://ai.google.dev/gemini-api/docs/pricing?hl=ko)
 
 ### 설치 및 실행
 

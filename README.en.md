@@ -58,7 +58,7 @@ More than just a video player, it is an **AI-powered content creation workbench*
 
 ### Prerequisites
 *   Node.js (v18+)
-*   A valid [Google Gemini API Key](https://aistudiocdn.google.com/)
+*   A valid [Google Gemini API Key](https://ai.google.dev/gemini-api/docs/pricing?hl=en)
 
 ### Install & Run
 
