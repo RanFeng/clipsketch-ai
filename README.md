@@ -59,7 +59,11 @@
 
 ### 前置要求
 *   Node.js (v18+)
-*   一个有效的 [Google Gemini API Key](https://aistudiocdn.google.com/)
+*   一个有效的 [Google Gemini API Key]
+    - **官方渠道**：[Google API 购买网址](https://ai.google.dev/gemini-api/docs/pricing?hl=zh-cn)
+    - **国内渠道**：国内用户若遇支付困难，可考虑使用 API 中转服务。
+        - 示例：[引力AI](https://yinli.one/console/topup)（配合淘宝店铺“格函旗舰店”的兑换码，1元≈1美元额度）。
+        - *注：仅作可行方案分享，非商业推广，请自行甄别。*
 
 ### 安装与运行
 
