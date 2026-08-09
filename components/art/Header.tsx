@@ -23,12 +23,17 @@ interface HeaderProps {
   setUseBatch: (use: boolean) => void;
   apiKey: string;
   setApiKey: (key: string) => void;
+  textModel: string;
+  setTextModel: (model: string) => void;
+  imageModel: string;
+  setImageModel: (model: string) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onClose, targetPlatform, showSettings, setShowSettings,
   provider, setProvider, baseUrl, setBaseUrl, useThinking, setUseThinking,
-  useBatch, setUseBatch, apiKey, setApiKey
+  useBatch, setUseBatch, apiKey, setApiKey,
+  textModel, setTextModel, imageModel, setImageModel
 }) => {
   const apiKeyInputRef = useRef<HTMLInputElement>(null);
   
@@ -255,7 +260,35 @@ export const Header: React.FC<HeaderProps> = ({
                    )}
                 </div>
             </div>
-            
+
+            {/* 2.5 Model Selection */}
+            <div className="mb-4 bg-slate-950/50 p-3 rounded-lg border border-slate-800">
+                <label className="text-xs font-semibold text-slate-400 block mb-2 flex items-center gap-1">
+                  <BrainCircuit className="w-3 h-3" /> 模型选择
+                </label>
+                <div className="mb-2">
+                  <label className="text-xs text-slate-400 block mb-1">文本模型</label>
+                  <input
+                    type="text"
+                    value={textModel}
+                    onChange={(e) => setTextModel(e.target.value)}
+                    placeholder={provider === 'google' ? "默认: gemini-3.6-flash" : "默认: gpt-4o"}
+                    className="w-full bg-slate-800 border border-slate-700 rounded p-2 text-xs text-white focus:border-indigo-500 focus:outline-none placeholder-slate-600"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-slate-400 block mb-1">图像模型</label>
+                  <input
+                    type="text"
+                    value={imageModel}
+                    onChange={(e) => setImageModel(e.target.value)}
+                    placeholder={provider === 'google' ? "默认: gemini-3-pro-image" : "默认: dall-e-3"}
+                    className="w-full bg-slate-800 border border-slate-700 rounded p-2 text-xs text-white focus:border-indigo-500 focus:outline-none placeholder-slate-600"
+                  />
+                </div>
+                <p className="text-[10px] text-slate-600 mt-1">留空则使用当前服务的默认模型</p>
+            </div>
+
             {/* 3. Advanced Settings */}
             <div className="space-y-3 pt-2 border-t border-slate-800">
                 <div className="flex items-center justify-between">

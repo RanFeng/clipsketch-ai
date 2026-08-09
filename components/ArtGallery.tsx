@@ -92,6 +92,14 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ tags, videoUrl, projectI
     return (localStorage.getItem('llm_provider') as ProviderType) || 'google';
   });
 
+  const [textModel, setTextModel] = useState(() => {
+    return localStorage.getItem('text_model') || '';
+  });
+
+  const [imageModel, setImageModel] = useState(() => {
+    return localStorage.getItem('image_model') || '';
+  });
+
   const [showSettings, setShowSettings] = useState(false);
 
   const [customPrompt, setCustomPrompt] = useState('');
@@ -247,7 +255,9 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ tags, videoUrl, projectI
     localStorage.setItem('gemini_use_thinking', String(useThinking));
     localStorage.setItem('gemini_use_batch', String(useBatch));
     localStorage.setItem('llm_provider', provider);
-  }, [apiKey, baseUrl, useThinking, useBatch, provider]);
+    localStorage.setItem('text_model', textModel);
+    localStorage.setItem('image_model', imageModel);
+  }, [apiKey, baseUrl, useThinking, useBatch, provider, textModel, imageModel]);
 
   useEffect(() => {
     try {
@@ -909,6 +919,10 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ tags, videoUrl, projectI
         setUseBatch={setUseBatch}
         apiKey={apiKey}
         setApiKey={setApiKey}
+        textModel={textModel}
+        setTextModel={setTextModel}
+        imageModel={imageModel}
+        setImageModel={setImageModel}
       />
       
       {error && (

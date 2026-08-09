@@ -32,11 +32,14 @@ export class GeminiService {
   }
 
   private static getModelName(type: ProviderType, task: 'text' | 'image'): string {
+      // User override from settings (localStorage), falls back to provider defaults
+      const override = localStorage.getItem(task === 'image' ? 'image_model' : 'text_model')?.trim();
+      if (override) return override;
       if (type === 'openai') {
           return task === 'image' ? 'dall-e-3' : 'gpt-4o';
       }
       // Google
-      return task === 'image' ? 'gemini-3-pro-image-preview' : 'gemini-3-pro-preview';
+      return task === 'image' ? 'gemini-3-pro-image' : 'gemini-3.6-flash';
   }
 
   /**
