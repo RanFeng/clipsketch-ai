@@ -135,8 +135,10 @@ export class GoogleProvider implements LLMProvider {
 
   async testConnection(): Promise<boolean> {
     try {
+      // Use the user-configured text model (defaults to a current stable model)
+      const model = localStorage.getItem('text_model')?.trim() || 'gemini-3.6-flash';
       await this.ai.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model,
         contents: { parts: [{ text: 'Ping' }] },
       });
       return true;
@@ -346,7 +348,8 @@ export class OpenAIProvider implements LLMProvider {
   }
 
   async generateContent(model: string, messages: LLMMessage[], config: LLMConfig = {}): Promise<LLMResponse> {
-    if (model.toLowerCase().includes('dall-e')) {
+    // Route image-capable models (dall-e, gpt-image, gemini-*-image via gateways) to image generation
+    if (model.toLowerCase().includes('dall-e') || model.toLowerCase().includes('image')) {
         return this.generateImage(model, messages);
     } else {
         return this.generateText(model, messages, config);
